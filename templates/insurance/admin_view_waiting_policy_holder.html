@@ -1,0 +1,100 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <style media="screen">
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a; /* Dark grey background */
+            color: #fff; /* White text color */
+            padding-top: 20px;
+            margin: 0; /* Reset margin to ensure full-width background */
+        }
+
+        /* Card Styles */
+        .panel.panel-primary {
+            background-color: #333; /* Dark grey card background */
+            border: 1px solid #000; /* Black card border */
+            margin: 100px;
+            border-radius: 5px; /* Slightly rounded corners */
+            color: #fff; /* White text color */
+            box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+            transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+        }
+
+        .panel.panel-primary:hover {
+            background-color: #0072ff; /* Blue on hover */
+        }
+
+        .panel.panel-primary .panel-title {
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        /* Link Styles */
+        a:link {
+            text-decoration: none;
+            color: #fff; /* White link color */
+            transition: color 0.3s; /* Smooth color transition */
+        }
+
+        /* Hover Styles for Links */
+        a:hover {
+            color: #0072ff; /* Blue on hover */
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        /* Add a class for the "No One waiting for approval" message */
+        .no-data-message {
+            text-align: center;
+            font-size: 18px;
+            color: #fff; /* White text color */
+        }
+    </style>
+</head>
+
+<br><br>
+<div class="container">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h6 class="panel-title">Policy Holder Record</h6>
+        </div>
+        {% if policyrecords %}
+        <table class="table table-hover" id="dev-table">
+            <thead>
+                <tr>
+                    <th>Serial No.</th>
+                    <th>Policy Name</th>
+                    <th>Customer Name</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            {% for t in policyrecords %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ t.Policy }}</td>
+                <td>{{ t.customer }}</td>
+                <td>{{ t.creation_date }}</td>
+                <td>{{ t.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <!-- Display the "No One waiting for approval" message when no data is available -->
+        <p class="no-data-message">No One waiting for approval</p>
+        {% endif %}
+    </div>
+</div>
+
+<br><br><br><br><br><br>
+{% endblock content %}

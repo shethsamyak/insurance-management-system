@@ -1,0 +1,112 @@
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Dashboard -TrustPoint Insurance</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+
+        .card {
+            border: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease-in-out;
+            background-color: #333;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .card-block {
+            padding: 25px;
+        }
+
+        .order-card h6 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .order-card a {
+            text-decoration: none;
+            color: #0072ff;
+        }
+
+        .order-card:hover {
+            background-color: #333;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .order-card i {
+            font-size: 26px;
+            color: #0072ff;
+        }
+
+        .f-left {
+            float: left;
+        }
+
+        .f-right {
+            float: right;
+        }
+
+        header {
+            left: 0px;
+            right: 0px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 col-xl-3">
+            <div class="card order-card">
+                <div class="card-block">
+                    <h6 class="m-b-20"><a href="apply-policy">Available Policy</a></h6>
+                    <h2 class="text-right"><i class="fas fa-shield-alt f-left"></i><span>{{ available_policy }}</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+            <div class="card order-card">
+                <div class="card-block">
+                    <h6 class="m-b-20"><a href="history">Applied Policy</a></h6>
+                    <h2 class="text-right"><i class="fas fa-file-contract f-left"></i><span>{{ applied_policy }}</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+            <div class="card order-card">
+                <div class="card-block">
+                    <h6 class="m-b-20"><a href="allpolicies">Policy Categories</a></h6>
+                    <h2 class="text-right"><i class="fas fa-list-alt f-left"></i><span>{{ total_category }}</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+            <div class="card order-card">
+                <div class="card-block">
+                    <h6 class="m-b-20"><a href="question-history">Total Question Asked</a></h6>
+                    <h2 class="text-right"><i class="fas fa-question-circle f-left"></i><span>{{ total_question }}</span></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock content %}

@@ -1,0 +1,74 @@
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+      body {
+          background-color: #333; /* Dark grey background */
+          color: #fff; /* White text */
+          padding-top: 60px;
+      }
+  
+      h2 {
+          text-align: center;
+          color: #0072ff; /* Blue header text */
+          margin-top: 0;
+      }
+  
+      form {
+          margin: 20px;
+          padding: 20px;
+          background-color: #444 !important; /* Slightly lighter grey background */
+          border-radius: 10px;
+      }
+  
+      label {
+          color: #fff; /* White label text */
+      }
+  
+      input[type="text"],
+      textarea {
+          background-color: #555 !important; /* Darker grey input background */
+          color: #fff; /* White input text */
+          border: none;
+          border-radius: 5px;
+          padding: 10px;
+          width: 100%;
+          margin-bottom: 10px;
+      }
+  
+      button[type="submit"] {
+          background-color: #0072ff; /* Blue submit button */
+          color: #fff; /* White button text */
+          border: none;
+          border-radius: 5px;
+          padding: 10px 20px;
+          cursor: pointer;
+      }
+  
+      button[type="submit"]:hover {
+          background-color: #0056b3; /* Darker blue on hover */
+      }
+  </style>
+  
+</head>
+<body>
+<h2>ASK QUESTION</h2>
+<form method="POST" autocomplete="off">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="course_name">Problem</label>
+        {% render_field questionForm.description class="form-control" placeholder="Describe your problem here" %}
+    </div>
+    <button type="submit" class="btn btn-primary">ASK</button>
+</form>
+</body>
+</html>
+{% endblock content %}

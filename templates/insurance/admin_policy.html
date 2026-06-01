@@ -1,0 +1,170 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <style media="screen">
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a; /* Dark grey background */
+            color: #fff; /* White text color */
+            padding-top: 20px;
+            margin: 0; /* Reset margin to ensure full-width background */
+        }
+    
+        .container {
+            margin-top: 20px;
+        }
+    
+        /* Card Styles */
+        .card {
+            background-color: #333; /* Dark grey card background */
+            border: 1px solid #000; /* Black card border */
+            margin-bottom: 30px;
+            border-radius: 5px; /* Slightly rounded corners */
+            color: #fff; /* White text color */
+            box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+            transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+        }
+    
+        .card:hover {
+            background-color: #0072ff; /* Blue on hover */
+            transform: translateY(-5px); /* Slight lift on hover */
+        }
+    
+        .card .card-block {
+            padding: 25px;
+        }
+    
+        /* Link Styles */
+        a:link {
+            text-decoration: none;
+            color: #0072ff; /* Blue link color */
+            transition: color 0.3s; /* Smooth color transition */
+        }
+    
+        /* Hover Styles for Links */
+        a:hover {
+            color: #0056b3; /* Darker blue on hover */
+        }
+    
+        /* Icon Styles */
+        .order-card i {
+            font-size: 26px;
+        }
+    
+        /* Header Styles */
+        header {
+            left: 0px;
+            right: 0px;
+        }
+    </style>
+    
+  </head>
+
+
+  <div class="container">
+
+    <div class="row">
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"> <a href="admin-view-policy" style="text-decoration: none;color:white;">View Policy</a> </h6>
+            <h2 class="text-right"><i class="fas fa-eye f-left"></i></h2>       
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-add-policy" style="text-decoration: none;color:white;">Add policy</a> </h6>
+            <h2 class="text-right"><i class="fas fa-plus f-left"></i></h2>    
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-update-policy" style="text-decoration: none;color:white;">Update Policy</a> </h6>
+            <h2 class="text-right"><i class="fas fa-edit f-left"></i></h2>    
+          </div>
+        </div>
+      </div>
+
+            <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-delete-policy" style="text-decoration: none;color:white;">Delete Policy</a> </h6>
+            <h2 class="text-right"><i class="fas fa-trash f-left"></i></h2>    
+          </div>
+        </div>
+      </div>
+     
+  
+     
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"> <a href="admin-view-policy-holder" style="text-decoration: none;color:white;">Total Applied Policy Holder</a> </h6>
+            <h2 class="text-right"><i class="fas fa-user-cog f-left"></i><span>{{total_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-approved-policy-holder" style="text-decoration: none;color:white;">Approved Policy Holder</a> </h6>
+            <h2 class="text-right"><i class="fas fa-user-check f-left"></i><span>{{approved_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-disapproved-policy-holder" style="text-decoration: none;color:white;">Disapproved Policy Holder</a></h6>
+           <h2 class="text-right"><i class="fas fa-user-times f-left"></i><span>{{disapproved_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-waiting-policy-holder" style="text-decoration: none;color:white;">Policy Holder Waiting For Approval</a></h6>
+            <h2 class="text-right"><i class="fas fa-user-clock f-left"></i><span>{{waiting_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+
+
+<br><br><br><br><br><br><br><br><br><br>
+
+<script src="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+
+
+{% endblock content %}

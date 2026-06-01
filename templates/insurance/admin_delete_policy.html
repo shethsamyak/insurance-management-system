@@ -1,0 +1,112 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Policy - Insurance Management System</title>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <style media="screen">
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a; /* Dark grey background */
+            color: #fff; /* White text color */
+            padding-top: 20px;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        /* Panel Styles */
+        .panel {
+            background-color: #333; /* Dark grey panel background */
+            border: none;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            color: #fff; /* White text color */
+        }
+
+        .panel-title {
+            text-align: center;
+        }
+
+        /* Table Styles */
+        .table {
+            background-color: #333; /* Dark grey table background */
+            color: #fff; /* White text color */
+        }
+
+        .table th, .table td {
+            border: none;
+            color: #fff; /* White text color */
+            text-align: center; /* Centering table data */
+        }
+
+        .table th {
+            background-color: #333; /* Dark grey table header background */
+        }
+
+        /* Button Styles */
+        .btn {
+            text-decoration: none;
+        }
+
+        .btn-danger {
+            background-color: #dc3545; /* Red button background color */
+            color: #fff; /* White text color */
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Delete Policy</h3>
+        </div>
+        <table class="table table-hover" id="dev-table">
+            <thead>
+            <tr>
+                <th class="text-center">Serial No.</th>
+                <th class="text-center">Policy Name</th>
+                <th class="text-center">Category</th>
+                <th class="text-center">Sum Assurance</th>
+                <th class="text-center">Premium</th>
+                <th class="text-center">Tenure</th>
+                <th class="text-center">Creation Date</th>
+                <th class="text-center">Delete</th>
+            </tr>
+            </thead>
+            {% for t in policies %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ t.policy_name }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.sum_assurance }}</td>
+                    <td>{{ t.premium }}</td>
+                    <td>{{ t.tenure }}</td>
+                    <td>{{ t.creation_date }}</td>
+                    <td class="text-center"><a class="btn btn-danger btn-xs" href="{% url 'delete-policy' t.id %}"><span class="glyphicon glyphicon-trash"></span></a></td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<br><br><br><br><br><br>
+
+</body>
+</html>
+
+{% endblock content %}

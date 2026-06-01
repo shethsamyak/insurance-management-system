@@ -1,0 +1,64 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <style media="screen">
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a; /* Dark grey background */
+            color: #fff; /* White text color */
+            padding-top: 20px;
+            margin: 0; /* Reset margin to ensure full-width background */
+        }
+
+        /* Table Styles */
+        .table {
+            background-color: #333; /* Dark grey table background */
+            color: #fff; /* White text color */
+        }
+
+        .table th {
+            background-color: #333; /* Dark grey header background */
+            color: #fff; /* White header text color */
+            font-weight: bold; /* Bold header text */
+        }
+
+        .table tbody tr:hover {
+            background-color: #0072ff; /* Blue on hover */
+        }
+    </style>
+</head>
+
+<br><br>
+<div class="container">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h6 class="panel-title">Categories</h6>
+        </div>
+        <table class="table table-hover" id="dev-table">
+            <thead>
+                <tr>
+                    <th>Serial No.</th>
+                    <th>Category Name</th>
+                    <th>Creation Date</th>
+                </tr>
+            </thead>
+            {% for t in categories %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ t.category_name }}</td>
+                <td>{{ t.creation_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<br><br><br><br><br><br>
+{% endblock content %}

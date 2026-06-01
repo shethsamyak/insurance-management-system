@@ -1,0 +1,66 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+      body {
+          background-color: #2a2a2a; /* Dark grey background */
+          color: #fff; /* White text color */
+      }
+  
+      h2 {
+          text-align: center;
+          color: #0072ff; /* Blue heading color */
+      }
+  
+      a:link {
+          text-decoration: none;
+          color: #0072ff; /* Blue link color */
+      }
+  
+      form {
+          margin: 100px;
+          margin-top: 0;
+      }
+  
+      .form-group {
+          margin-bottom: 20px;
+      }
+  
+      .form-control {
+          background-color: #333; /* Dark grey background for text inputs and textareas */
+          color: #fff; /* White text color for text inputs and textareas */
+          border-color: #0072ff; /* Blue border color for text inputs and textareas */
+      }
+  
+      button.btn-primary {
+          background-color: #0072ff; /* Blue button color */
+      }
+  
+      button.btn-primary:hover {
+          background-color: #0056b3; /* Darker blue on hover */
+      }
+  </style>
+  
+</head>
+<body>
+    <h2>ADD CATEGORY</h2>
+    <form method="POST" autocomplete="off">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="course_name">Category Name</label>
+            {% render_field categoryForm.category_name class="form-control" placeholder="Life Insurance" %}
+        </div>
+        <br>
+        <button type="submit" class="btn btn-primary">ADD</button>
+    </form>
+</body>
+</html>
+{% endblock content %}

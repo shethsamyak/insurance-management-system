@@ -1,0 +1,92 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <style media="screen">
+        a:link {
+            text-decoration: none;
+            color: #0072ff; /* Blue link color */
+        }
+
+        h6 {
+            text-align: center;
+        }
+
+        .row {
+            margin: 100px;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #2a2a2a; /* Dark grey background */
+            color: #fff; /* White text color */
+            padding-top: 20px;
+            margin: 0; /* Reset margin to ensure full-width background */
+        }
+
+        /* Card Styles */
+        .panel.panel-primary {
+            background-color: #333; /* Dark grey card background */
+            border: 1px solid #000; /* Black card border */
+            margin: 0 20px 20px 0; /* Add margin to create space between cards */
+            border-radius: 5px; /* Slightly rounded corners */
+            color: #fff; /* White text color */
+            box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+            transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+        }
+
+        .panel.panel-primary:hover {
+            background-color: #0072ff; /* Blue on hover */
+        }
+
+        .panel.panel-primary .panel-title {
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<br><br>
+<div class="container">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h6 class="panel-title">Policies</h6>
+        </div>
+        <table class="table table-hover" id="dev-table">
+            <thead>
+                <tr>
+                    <th>Serial No.</th>
+                    <th>Policy Name</th>
+                    <th>Category</th>
+                    <th>Sum Assurance</th>
+                    <th>Premium</th>
+                    <th>Tenure</th>
+                    <th>Creation Date</th>
+                </tr>
+            </thead>
+            {% for t in policies %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ t.policy_name }}</td>
+                <td>{{ t.category }}</td>
+                <td>{{ t.sum_assurance }}</td>
+                <td>{{ t.premium }}</td>
+                <td>{{ t.tenure }}</td>
+                <td>{{ t.creation_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<br><br><br><br><br><br>
+{% endblock content %}

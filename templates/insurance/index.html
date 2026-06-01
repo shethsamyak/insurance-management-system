@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Management System</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        /* Define your custom styles here */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .jumbotron {
+            background-color: #fff;
+            padding: 50px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-text {
+            color: #007bff;
+        }
+
+        .logo-container {
+            background-image: url('{% static "image/company_logo.png" %}');
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 200px;
+            height: 100px;
+            margin: 0 auto;
+        }
+
+        .insurance-heading {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Add more CSS styles as needed */
+    </style>
+</head>
+
+<body>
+    {% include "insurance/navbar.html" %}
+
+    <section id="section-jumbotron" class="jumbotron d-flex justify-content-center align-items-center">
+        <div class="container text-center">
+            <div class="logo-container"></div>
+            <h1 class="highlight-text">"Whole life does two things for you: Protects your family and allows you to save for your future."</h1>
+            <p class="highlight-text">- Dinara</p>
+        </div>
+    </section>
+
+    <section class="jumbotron">
+        <div class="container">
+            <h1>Welcome to TrustPoint Insurance</h1>
+            <p>Your trusted partner in insurance solutions</p>
+            <p>Tagline: "Whole life does two things for you: Protects your family and allows you to save for your future."</p>
+            <p>At TrustPoint Insurance, we have been serving our clients for over 20 years with dedication and excellence.</p>
+            <p>We offer a wide range of insurance products, including:</p>
+            <ul>
+                <li><span class="insurance-heading">Life Insurance</span></li>
+                <li><span class="insurance-heading">Auto Insurance</span></li>
+                <li><span class="insurance-heading">Home Insurance</span></li>
+                <li><span class="insurance-heading">Health Insurance</span></li>
+            </ul>
+            <p>Contact us today to get a personalized insurance plan that suits your needs.</p>
+        </div>
+    </section>
+
+    {% include "insurance/footer.html" %}
+</body>
+
+</html>
